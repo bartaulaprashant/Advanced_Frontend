@@ -1,0 +1,88 @@
+/*
+  src/styles/base/_typography.css
+
+  This file defines fluid typography styles using the CSS `clamp()` function.
+  `clamp(MIN, VAL, MAX)` ensures that a value is always between MIN and MAX,
+  scaling proportionally based on VAL (which often uses viewport units).
+
+  These styles are typically applied in the `@layer base` to set global defaults,
+  or you can create custom Tailwind utilities that leverage these CSS variables
+  for more granular control.
+*/
+
+@layer base {
+  /*
+    Define fluid font sizes as CSS variables.
+    This makes them reusable and easy to manage.
+    The `clamp()` function takes three values:
+    1. MINIMUM size (e.g., 1rem) - The smallest the font will get.
+    2. PREFERRED size (e.g., 2vw + 1rem) - The size that scales with viewport width.
+       This is often a `calc()` expression combining `vw` and `rem` for better control.
+    3. MAXIMUM size (e.g., 2.5rem) - The largest the font will get.
+  */
+  /* Base font size for paragraphs and general text */
+  :root {
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16px to 18px */
+
+    /* Heading sizes */
+    --font-size-h1: clamp(2.5rem, 1.5rem + 3vw, 4rem);   /* 40px to 64px */
+    --font-size-h2: clamp(2rem, 1.3rem + 2.5vw, 3rem);   /* 32px to 48px */
+    --font-size-h3: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); /* 28px to 40px */
+    --font-size-h4: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);   /* 24px to 32px */
+    --font-size-h5: clamp(1.25rem, 1rem + 1vw, 1.75rem);   /* 20px to 28px */
+    --font-size-h6: clamp(1.125rem, 0.9rem + 0.75vw, 1.5rem); /* 18px to 24px */
+
+    
+
+    /* Smaller text sizes (e.g., captions, meta info) */
+    --font-size-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14px to 15px */
+    --font-size-xs: clamp(0.75rem, 0.725rem + 0.1vw, 0.8125rem); /* 12px to 13px */
+
+    /* Line heights (can also be fluid, but often fixed or unitless) */
+    --line-height-base: 1.6;
+    --line-height-heading: 1.2;
+  }
+
+  /* Apply fluid font sizes to HTML elements in the base layer */
+  html {
+    font-size: var(--font-size-base); 
+    line-height: var(--line-height-base);
+  }
+
+  h1 {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-heading);
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-heading);
+  }
+
+  h3 {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-heading);
+  }
+
+  h4 {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-heading);
+  }
+
+  h5 {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-heading);
+  }
+
+  h6 {
+    font-size: var(--font-size-h6);
+    line-height: var(--line-height-heading);
+  }
+
+  /* You can also create custom utility classes in your tailwind.config.js
+     to use these variables, or define them directly here.
+     Example:
+     .text-fluid-base { font-size: var(--font-size-base); }
+     .text-fluid-h1 { font-size: var(--font-size-h1); }
+  */
+}

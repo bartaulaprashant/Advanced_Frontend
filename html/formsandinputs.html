@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms and inputs</title>
+  </head>
+  <body>
+    <!-- action defines where the browser will send a get or post request to specified url when form is submitted. Only get and post request can be send using html forms -->
+    <!-- method attribute defines how the form data will be sent -->
+    <!-- autocomplete attribute Enable/disable browser auto-fill -->
+    <!-- target defines  Where to open the response (_self, _blank) 
+     and finally enctype defines How data is encoded (important for file uploads) -->
+    <!-- target _blank opens the response in a new tab. target _self opens the response in the same tab -->
+
+    <!-- <input type="text" /> -->
+    <!-- Single-line text -->
+    <!-- <input type="email" /> -->
+    <!-- Email with validation -->
+    <!-- <input type="password" /> -->
+    <!-- Obscured input -->
+    <!-- <input type="number" /> -->
+    <!-- Numeric input -->
+    <!-- <input type="tel" /> -->
+    <!-- Telephone format -->
+    <!-- <input type="url" /> -->
+    <!-- URL format -->
+    <!-- <input type="date" /> -->
+    <!-- Date picker -->
+    <!-- <input type="file" /> -->
+    <!-- Upload a file -->
+    <!-- <input type="checkbox" /> -->
+    <!-- True/false -->
+    <!-- <input type="radio" /> -->
+    <!-- Choose one option -->
+    <!-- <input type="submit" /> -->
+    <!-- Submit form -->
+    <!-- <input type="reset" />
+    Reset form values -->
+
+    <form action="/submit-url" method="post" autocomplete="off" target="_blank">
+      <div>
+        <!-- label links to specific input element. increases accessibility -->
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" />
+      </div>
+
+      <div>
+        <!--  Group related fields -->
+        <fieldset>
+          <legend>Contact Info</legend>
+          <label for="name">Name:</label>
+          <input type="text" id="name" />
+        </fieldset>
+      </div>
+
+      <div>
+        <!-- You want to give users suggestions while still let
+         ting them type freely. -->
+         <label for="country">Country</label>
+        <input list="countries" name="country" id="country"/>
+        <datalist id="countries">
+          <option value="Nepal"></option>
+          <option value="India"></option>
+          <option value="USA"></option>
+        </datalist>
+      </div>
+
+      <!--
+        name	Key used when data is sent (backend uses this)
+        value	The default/pre-filled value
+        placeholder    	Grey hint text in the field
+        required	Makes the input mandatory
+        readonly	Cannot change the value
+        disabled	Unusable field
+        maxlength	Max characters allowed
+        min / max	For numbers and dates
+        pattern	     Regex for validation
+        autocomplete	Helps browsers suggest previously entered values
+      -->
+
+      <!--
+        novalidate	        Disable default form validation(if validation is done on server side or using js within browser)
+        formnovalidate	    On submit buttons to bypass validation
+        inputmode	        Optimizes mobile keyboards (numeric, decimal, etc.)
+        list + <datalist>	Auto-suggest dropdown(above example)
+        multiple	        Allow multiple files or values (e.g., in <input type="file">)
+
+        e.g multiple attribute 
+            <input type="file" name="documents" multiple>
+
+           <input type="email" multiple> for multiple addresses.
+
+            <select name="skills" multiple>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="js">JavaScript</option>
+            </select>
+
+
+
+      -->
+    </form>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+/* components are where the components level css are written for reusability */
+/* Button component */
+/* Card component */
+/* Using @variant for custom component states */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-blue-600;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-white hover:bg-emerald-600;
+  }
+
+  .card {
+    @apply bg-white shadow-md rounded-lg p-6;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    @variant is-open { 
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}

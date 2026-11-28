@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* :root {
+        --bg-light: #ffffff;
+        --text-light: #111111;
+        --bg-dark: #121212;
+        --text-dark: #f0f0f0;
+      } */
+
+      /* <!-- always use BEM(block element modifier while using css) --> */
+      /* always seperate your css files for different pages or components or at least seperate your css with comments for each components  */
+      /* main or parent  element  */
+      /* .card {
+        width: 200px;
+        height: 100px;
+      } */
+
+      /* variation of the main element  */
+      /* .card--highlighted {
+        background: yellow;
+      } */
+
+      /* part of the main component  */
+      /* .card__title {
+        font-weight: bold;
+      }
+      .card__description {
+        font-size: 14px;
+      }
+
+      .card[data-theme="light"] {
+        background: var(--bg-light);
+        color: var(--text-light);
+      }
+
+      .card[data-theme="dark"] {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+      } */
+
+      /* .grid-container{
+        display: grid; */
+      /* grid template columns are used to create columns  */
+      /* grid-template-columns: 200px 100px; */
+      /* repeat is a function that repeats a value a certain number of times. in this case 4 columns of 300px px size is created. so if the content cant be fit inside 4 columns then it overflows*/
+      /* grid-template-columns: repeat(4, 200px); */
+      /* fr mean fraction of the total width of the container */
+      /* grid-template-columns: 2fr 1fr; */
+
+      /* this will define the size of all rows that content is going to span. now if grid template rows is defined then it will be used for new rows added adn the template rows will define height for the earlier rows  */
+      /* grid-auto-rows: 300px;
+        grid-template-rows: repeat(1, 200px);in this case the first row will have 200px height and the other rows will have 300px */
+
+      /* grid-auto-rows: 300px;  */
+      /* grid-template-rows: repeat(1, 200px);
+
+        /* this means that all rows will have minimum 300px height and grow accordingly to the content size. so if we just apply this without any other grid-template-rows then all rows will have 300px height and auto on the basis of content */
+      /* grid-auto-rows: minmax(300px , auto); */
+
+      /* grid-template-columns: 300px 1fr;
+        grid-auto-rows: 300px; */
+
+      /* defining what area each div belongs to */
+      /* grid-template-areas: 
+        "header header"
+        "sidebar main"
+        "sidebar main"
+        ; */
+      /* justify-content: center;
+        align-content: center; */
+      /* height: 200px; */
+      /* width: 100%;
+      } */
+      /* .grid-item{
+      }
+       .grid-item:nth-of-type(1){
+        background-color: red; */
+
+      /* here this grid item will span the entire first row as defined in the template area */
+      /* grid-area: header;
+       } */
+
+      /* .grid-item:nth-of-type(2){
+        background-color: blue; */
+      /* here item 2 wil span 2 rows each with 300px height */
+      /* grid-area: sidebar;
+       }
+      
+       .grid-item:nth-of-type(3){
+        background-color: yellow;
+        grid-area: main;
+       }
+       .grid-item:nth-of-type(4){
+        background-color: pink;
+       }
+       .grid-item:nth-of-type(5){
+        background-color: green;
+       } */
+
+      /* example 1 css */
+      /* .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+} */
+
+      /* example 2 css */
+
+      /* .page-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+
+header {
+  grid-area: header;
+  background: #4a90e2;
+  color: white;
+  padding: 1rem;
+}
+
+aside {
+  grid-area: sidebar;
+  background: #ddd;
+  padding: 1rem;
+}
+
+main {
+  grid-area: main;
+  padding: 1rem;
+}
+
+footer {
+  grid-area: footer;
+  background: #333;
+  color: white;
+  padding: 1rem;
+}
+
+/* @media (max-width: 768px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+} */
+
+      /* image gallery with flex box  */
+      /* .photo-gallery {
+        display: flex;
+        gap: 20px;
+      }
+      .column{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .photo img{
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+
+      @media(max-width:768px){
+        .photo-gallery{
+          flex-direction: column;
+        } 
+      } */
+
+      @import "tailwindcss";
+
+      
+    </style>
+  </head>
+  <body>
+    <!-- BEM demo  -->
+    <!-- <div class="card card--highlighted" data-theme="dark">
+      <h2 class="card__title">Product</h2>
+      <p class="card__description">A nice item</p>
+    </div> -->
+
+    <!-- recap flexbox using one video from youtube -->
+
+    <!-- grid  -->
+    <!-- grid by default doesnot define any rows or columns show here below each div becomes block element by default  -->
+    <!-- <div class="grid-container">
+      <div class="grid-item grid-item-1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates, veritatis asperiores consectetur quasi quod corrupti iure fugiat esse tempore dicta suscipit quia modi laborum molestiae non a eligendi blanditiis illo aspernatur tenetur sed. Est animi, amet reprehenderit sit commodi quidem vero error ab enim dignissimos omnis earum nihil, saepe cum!</div>
+      <div class="grid-item grid-item-2">2</div>
+      <div class="grid-item grid-item-3">3</div>
+      <div class="grid-item grid-item-4">4</div>
+      <div class="grid-item grid-item-5">5</div>
+     </div> -->
+
+    <!-- grid examples  -->
+
+    <!-- example 1- to achieve similar layout as using flex -->
+    <!-- <div class="card-grid">
+  <div class="card">Card 1</div>
+  <div class="card">Card 2</div>
+  <div class="card">Card 3</div>
+  <div class="card">Card 4</div>
+</div> -->
+
+    <!-- example 2 -->
+    <!-- <div class="page-layout">
+  <header>Header</header>
+  <aside>Sidebar</aside>
+  <main>Main Content</main>
+  <footer>Footer</footer>
+</div> -->
+
+    <!-- example 3  image  gallery with flexbox -->
+    <!-- <div class="photo-gallery">
+      <div class="column">
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1745872261239-695afa75aa10?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0fHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1745176593885-c1d466a6dff5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1747657570057-5b620c0176ea?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+        </div>
+        <div class="photo">
+          <img
+          src="https://plus.unsplash.com/premium_photo-1747054586711-4e5795a7f33b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+          <div class="photo">
+            <img
+              src="https://images.unsplash.com/photo-1747595509327-20fb3e0c3216?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="photo">
+          <img
+          src="https://images.unsplash.com/photo-1745176593885-c1d466a6dff5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1747657570057-5b620c0176ea?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1747595509327-20fb3e0c3216?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1747054586711-4e5795a7f33b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+        </div>
+          <div class="photo">
+            <img
+              src="https://images.unsplash.com/photo-1745872261239-695afa75aa10?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0fHx8ZW58MHx8fHx8"
+            />
+          </div>
+      </div>
+      <div class="column">
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1745872261239-695afa75aa10?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0fHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+          src="https://plus.unsplash.com/premium_photo-1747054586711-4e5795a7f33b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+        </div>
+        <div class="photo">
+          <img
+          src="https://images.unsplash.com/photo-1747595509327-20fb3e0c3216?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1745176593885-c1d466a6dff5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8"
+          />
+        </div>
+        <div class="photo">
+          <img
+            src="https://images.unsplash.com/photo-1747657570057-5b620c0176ea?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzMXx8fGVufDB8fHx8fA%3D%3D"
+          />
+        </div>
+      </div>
+    </div> -->
+
+
+    <!-- Tailwind css grid example  -->
+     <!--	grid-template-columns: repeat(3, 1fr);	grid-cols-3
+	grid-template-rows: repeat(2, 100px);	grid-rows-2-->
+
+  <!-- col-span-2 means covers 2 columns defined -->
+<!-- <div class="grid grid-cols-4 gap-4">
+  <div class="col-span-2 bg-green-100 p-4">Spans 2 columns</div>
+  <div class="col-span-1 bg-green-200 p-4">Spans 1 column</div>
+  <div class="col-span-1 bg-green-300 p-4">Spans 1 column</div>
+</div> -->
+
+
+<!-- for auto columns based on the items that could fit in the screen -->
+<!-- <div class="grid grid-cols-[repeat(auto-fit,_minmax(250px,_1fr))] gap-4">
+  <div class="p-4 bg-pink-100">Item</div>
+  <div class="p-4 bg-pink-100">Item</div>
+  <div class="p-4 bg-pink-100">Item</div>
+  <div class="p-4 bg-pink-100">Item</div>
+</div> -->
+
+  </body>
+</html>

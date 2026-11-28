@@ -1,0 +1,187 @@
+/* this is where you define custom utilities classes */
+
+/* 5. Custom Utility Styles (@utility directive)
+   ---------------------------------------------
+   This is where you define your unique, single-purpose utility classes.
+   They will automatically generate variants like `md:`, `hover:`, etc.
+*/
+@layer utilities {
+
+  /* --- Layout & Positioning Utilities --- */
+
+  /* Center an element using flexbox, useful for quick alignment */
+  @utility flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sticky top with a dynamic offset from a CSS variable */
+  @utility sticky-header {
+    position: sticky;
+    top: var(--header-height, 0px); /* Falls back to 0px if --header-height isn't defined */
+    z-index: 10;
+  }
+
+  /* Force an element to be full-bleed */
+  @utility full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* --- Text & Typography Utilities --- */
+
+  /* Clamp text to a specific number of lines */
+  @utility line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Number of lines to clamp to */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @utility line-clamp-2 {
+    -webkit-line-clamp: 2;
+    @apply line-clamp-3; /* Apply previous utility to inherit common properties */
+  }
+
+  /* Apply fluid typography based on defined theme values */
+  @utility text-fluid-sm {
+    font-size: var(--spacing-fluid-sm); /* Using a fluid spacing variable for font size */
+  }
+  @utility text-fluid-md {
+    font-size: var(--spacing-fluid-md);
+  }
+
+  /* --- Backgrounds & Borders --- */
+
+  /* Apply a subtle gradient background */
+  @utility bg-gradient-brand {
+    background-image: linear-gradient(to right top, #d16ba5, #c777b9, #ba83ca, #aa8fd8, #9a9ae1, #8aa7ec, #79b3f4, #69bff8, #52cffe, #41dfff, #46eefa, #5ffbf1);
+  }
+
+  /* Custom dashed border, useful for debug or specific designs */
+  @utility border-dashed-primary {
+    border: 2px dashed var(--color-primary-500);
+  }
+
+  /* --- Visual Effects & Transforms --- */
+
+  /* Apply a slight upward hover effect */
+  @utility hover-lift {
+    transform: translateY(-0.25rem);
+    transition: transform 0.2s ease-out;
+  }
+  /* With a focus variant */
+  @utility focus-lift {
+    transform: translateY(-0.25rem);
+    transition: transform 0.2s ease-out;
+    @variant focus {
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  /* Subtle opacity change on hover */
+  @utility hover-opacity-subtle {
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+    @variant hover {
+      opacity: var(--opacity-subtle); /* Uses theme variable */
+    }
+  }
+
+  /* --- Animations --- */
+
+  /* Utility for a simple fade-in effect */
+  @utility animate-fade-in {
+    animation: var(--animate-fade-in) 0.5s ease-out forwards;
+  }
+  /* With a delay variant */
+  @utility animate-fade-in-delay-1s {
+    animation: var(--animate-fade-in) 0.5s ease-out 1s forwards;
+  }
+
+  /* --- Interaction & Accessibility --- */
+
+  /* Visually hide but keep accessible for screen readers */
+  @utility sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Focus outline for keyboard navigation, overwriting default browser behavior */
+  @utility focus-ring-inset {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: -2px;
+    @variant focus {
+      outline-width: 3px;
+    }
+  }
+
+  /* --- Advanced Variant Examples with @utility --- */
+
+  /* Example: Custom state variant using a data attribute */
+  @utility data-active:border-primary {
+    /* Styles applied when `data-state="active"` is present on the element */
+    &[data-state="active"] {
+      border-color: var(--color-primary-500);
+      border-width: 2px;
+    }
+  }
+  @utility data-checked:bg-success {
+    /* Styles applied when `data-checked="true"` is present */
+    &[data-checked="true"] {
+      background-color: var(--color-success-500);
+      color: white;
+    }
+    /* You can chain variants here too, e.g., data-checked:hover:bg-success-dark */
+    @variant hover {
+      background-color: color-mix(in srgb, var(--color-success-500) 90%, black);
+    }
+  }
+
+  /* Example: Group state variants for complex interactions */
+  @utility group-hover-fade-in {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+    /* This makes the utility respond to a parent with `group` class on hover */
+    @variant group-hover {
+      opacity: 1;
+    }
+  }
+
+  /* Example: Peer state variants for styling sibling elements */
+  @utility peer-focus-border-warning {
+    border-color: var(--color-primary-500); /* Default */
+    @variant peer-focus {
+      border-color: var(--color-warning-500); /* Applies when a peer element is focused */
+    }
+  }
+
+  /* Example: Using arbitrary values within a custom utility (less common for fixed utilities) */
+  @utility grid-cols-custom {
+    grid-template-columns: 1fr 2fr 1fr;
+    /* You can even define variants with arbitrary values */
+    @variant md {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Example: Conditional display for print media */
+  @utility print-hidden {
+    @media print {
+      display: none !important; /* Use !important only when absolutely necessary for print */
+    }
+  }
+
+  @utility print-visible {
+    @media print {
+      display: block !important;
+    }
+  }
+}

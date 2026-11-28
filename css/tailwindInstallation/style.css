@@ -1,0 +1,75 @@
+/* src/style.css */
+/* this import injects code tailwind css directly in your project  */
+@import "tailwindcss";
+/* @plugin "@tailwindcss/typography"; */
+
+/* @source
+This directive allows you to explicitly tell Tailwind CSS about source files that it should scan for classes, even if they wouldn't be picked up by its automatic content detection (e.g., files outside your project's main source directories or within node_modules). Suppose you are Integrating UI Libraries: If you're using a UI component library that generates HTML with specific Tailwind classes, and those classes aren't being detected by Tailwind's default scanning, you can use @source to ensure they are included in the compiled CSS. */
+
+/* tailwind also works with components library directly inline as well  */
+/* use different tailwind css directive for customizing and writing reusable code */
+/* @theme directive for extending default tailwind css code or overwriting it*/
+
+
+/* hover, focus, active, group hover, peer-focus etc are called variants in tailwind css */
+
+/* this defines a new custom properties using the basic css variable syntax  */
+/* --color-primary:red; */
+
+@theme {
+    --color-primary:red;
+    --text-big:50em;
+    --text-medium:30em;
+}
+
+
+/* the base directive is used to add global styles typically to raw html elements like h1 h2 or to for css resets */
+@layer base{
+    h1{
+        /* apply directive can be used to apply tailwind classes directly as a css.*/
+      @apply text-5xl text-primary font-semibold;
+    }
+    h2
+    {
+        @apply text-lg text-gray-500 font-medium;
+    }
+}
+
+
+/* component directive  is for defining reusable component-level styles. */
+@layer components{
+    .button{
+        @apply px-3 py-2 bg-black text-white rounded-lg cursor-pointer;
+    }
+}
+
+
+/* This is a new directive in Tailwind CSS v4 that lets you define your own custom utility classes. */
+@utility flex-center{
+    @apply flex justify-center items-center;
+}
+/* extra tailwind classes */
+/* selection:green-500 */
+
+
+/* The @variant directive in Tailwind CSS v4 allows you to apply a built-in Tailwind variant (like hover, dark, md) to your custom CSS rules. This is useful when you define custom styles in your CSS and want them to behave like Tailwind utilities. */
+
+/* we can also use the extended tailwind code with traditional var function  */
+.custom-card{
+    color:var(--color-primary);
+
+    @variant hover{
+        color:blue; 
+    }
+     @variant md {
+    font-size: 1.25rem; 
+  }
+}
+
+
+/* @custom-variant Directive
+The @custom-variant directive is where you define your own custom variants that can then be used in your HTML with Tailwind's utility classes or with your own custom utilities defined with @utility. This is incredibly powerful for building semantic, application-specific states or theming systems. */
+
+/* State-based Variant (e.g., is-open): this can be used in models and other components where based on the class is-open we can display or hide it */
+@custom-variant is-open (&:where(.is-open *));
+@custom-variant theme-dark (&:where([data-theme="dark"] *));

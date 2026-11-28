@@ -1,0 +1,24 @@
+{
+    "name":"prashant",
+    "age":22,
+
+    "hobbies":[
+        "reading",
+        "coding",
+        "gaming"
+    ],
+    "address":[
+        {
+            "country":"nepal",
+            "city":"kathmandu"
+        },
+        {
+            "country":"nepal"
+        }
+    ],
+    "otherData":{
+        "isMarried":false,
+        "isEmployed":true,
+        "isStudent":false
+    }
+}

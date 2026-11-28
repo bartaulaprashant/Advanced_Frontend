@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--en attribute helps  defines the language of a document or an element.
+Helps screen readers pronounce text correctly and aids in SEO. -->
+
+<!-- using data-theme custom data attribue to control theme of the page along with css  -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Using attributes</title>
+    <!-- rel attribute defines the relationship between the current document and the linked one. -->
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <style>
+      /* style.css */
+      :root {
+        --bg-light: #ffffff;
+        --text-light: #111111;
+        --bg-dark: #121212;
+        --text-dark: #f0f0f0;
+      }
+
+      /* Default (light) */
+      html[data-theme="light"] {
+        background-color: var(--bg-light);
+        color: var(--text-light);
+      }
+
+      /* Dark theme */
+      html[data-theme="dark"] {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 10px 15px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-black dark:bg-gray-900 dark:text-white">
+    <!-- alt attribute is used to provide alternative text for an image when images fails to load. helps screen readers and for accesibility -->
+    <img src="logo.png" alt="Company logo" />
+
+    <!-- title attribute is used to provide a tooltip for an element. helps screen readers and for accesibility. Don’t rely on title for accessibility — screen readers may ignore it.Use ARIA labels for accessibility instead. -->
+    <p title="This is a tooltip">Hover over this text</p>
+
+    <!--role attributes describes the purpose of an element for assistive technologies (like screen readers). you use role when You're using a non-semantic tag (like <div> or <span>) to build a component (e.g., button, dialog, navigation). You're using a semantic HTML element (like <button>, <nav>, <header>).eg button role='button'. 
+
+        correct use 
+        <!-- Custom button using a <div> (not recommended but possible) -->
+    <!-- <div role="button" tabindex="0" aria-label="Submit form">Submit</div>
+     
+    used for custom switch or toggler using div.
+    <div role="switch" aria-checked="false" tabindex="0" aria-label="Enable dark mode">
+
+        then we can use javascript in this like this 
+        const toggle = document.querySelector('[role="switch"]');
+toggle.addEventListener('click', () => {
+  const isChecked = toggle.getAttribute('aria-checked') === 'true';
+  toggle.setAttribute('aria-checked', !isChecked);
+});
+  🌙
+</div>-->
+
+    💡
+    <!--Common Roles: 
+    button	Acts like a button
+navigation	Section with navigation links
+main	Main content area
+dialog	A modal dialog box
+alert	Alerts user to something new
+checkbox	Custom checkbox.-->
+    <nav role="navigation">...</nav>
+
+    <!-- Aria attribute. use attribute with semantic html tags -->
+    <!-- aria-label adds a invisible label(for screen readers). Provides a text label for screen readers when no visible text exists.The element has no visible text, like an icon button. eg <button aria-label="Search the site">
+  <i class="fa fa-search"></i>
+</button> -->
+    <button aria-label="Close menu">X</button>
+
+    <!-- aria-hidden is used to hide elements from screen readers. <span aria-hidden="true" class="icon">★</span> you use these in cases like these when you want the element to exist just for decoration but hide from screen readers -->
+    <div aria-hidden="true">Decorative</div>
+
+    <!-- aria -checked Checkbox or toggle state -->
+    <div role="checkbox" aria-checked="true"></div>
+
+    <!-- Data attributes  -->
+    <!-- Triggering/showing UI elements based on custom data-* values. -->
+    <button data-toggle="modal" data-target="#myModal">Open Modal</button>
+
+    <div id="myModal" style="display: none">
+      <h2>This is a modal</h2>
+    </div>
+
+    <!-- Set per-element options like animation speed, delay, or theme. -->
+    <div class="carousel" data-autoplay="true" data-delay="3000"></div>
+
+    <!-- setting themes using data attributes  -->
+    <h1 class="text-2xl font-bold">Themed Page</h1>
+    <button id="toggleTheme" class="mt-4 p-2 bg-blue-500 text-white">
+      Toggle Theme
+    </button>
+
+
+    <script>
+      //first use case data attribute
+      document.querySelectorAll('[data-toggle="modal"]').forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.querySelector(button.dataset.target);
+          target.style.display = "block";
+        });
+      });
+
+      //second use case data attribute
+      const carousel = document.querySelector(".carousel");
+      const autoplay = carousel.dataset.autoplay === "true";
+      const delay = parseInt(carousel.dataset.delay);
+
+      //custom theme using data attribute
+      const toggleBtn = document.getElementById("toggleTheme");
+
+      toggleBtn.addEventListener("click", () => {
+        const html = document.documentElement;
+        const currentTheme = html.dataset.theme;
+        html.dataset.theme = currentTheme === "light" ? "dark" : "light";
+      });
+    </script>
+  </body>
+</html>

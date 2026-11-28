@@ -1,0 +1,3 @@
+/* this is where you define custom variants for things like theming, custom states */
+@custom-variant is-open (&:where(.is-open *));
+@custom-variant is-active (&:where(.active *));

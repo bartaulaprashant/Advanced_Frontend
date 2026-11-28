@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple HTML + Tailwind v4</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- for installing just follow the official documentation  -->
+    <!-- <h1 class="text-5xl font-extrabold text-purple-700 text-center mt-10 bg-primary">
+        Hello from Simple HTML with Tailwind CSS v4!
+    </h1>
+    <button class="block mx-auto mt-6 px-6 py-3 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ">
+        Click Me
+    </button> -->
+
+    <!-- custom styles -->
+    <h1 class="font-big">hello guys</h1>
+    <h2 class="font-medium">hello guys</h2>
+
+    <!-- component classes -->
+    <button class="button">Click me</button>
+
+    <!-- custom utility classes  -->
+    <div class="flex-center h-[200px]">
+      <h1>i am on center</h1>
+    </div>
+
+    <!-- /* hover, focus, active, group hover, peer-focus etc are called variants in tailwind css */ -->
+
+    <!-- variants in tailwind css  -->
+    <!-- focus variant -->
+    <button
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+      Click me
+    </button>
+
+    <!-- group hover variant  -->
+    <!-- group-hover:: Applies styles to a child when its parent (with group class) is hovered. -->
+    <div class="group border p-4">
+      <p class="text-gray-700 group-hover:text-blue-500">
+        This text changes color when the parent is hovered.
+      </p>
+    </div>
+
+    <!-- there are also responsive variants sm, md , lg etc -->
+
+    <!-- using variants directive  -->
+    <div class="custom-card">
+      <h1>hi ther i am title</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta
+        quibusdam tempora dolores eos autem, et tenetur, cum saepe ducimus
+        dolorem rem? Libero vel itaque voluptates? Ipsa saepe eos unde corrupti!
+      </p>
+    </div>
+
+    <!-- using custom variants -->
+    <!-- example 1  -->
+    <!-- here if is-open class is added to parent container then we can use the is-open custom variant to hide or show the child element -->
+    <div class="is-open">
+      <div
+        class="hidden is-open:block is-open:bg-cyan-300 is-open:h-[100px] is-open:w-[100px]"
+      ></div>
+    </div>
+
+    <!-- example 2 for custom theme -->
+    <div data-theme="light">
+      <div
+        class="bg-gray-100 text-gray-800 p-4 theme-dark:bg-gray-900 theme-dark:text-white"
+      >
+        Content of my application.
+      </div>
+
+      <button
+        onclick="document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark'"
+      >
+        Toggle Theme
+      </button>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

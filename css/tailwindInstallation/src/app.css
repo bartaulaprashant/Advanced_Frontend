@@ -1,0 +1,120 @@
+/* structing tailwind css utilities classes and customized themes */
+/* this is where the global css or custom styles are placed and all other css are imported */
+/* src/app.css */
+
+
+/* @import "tailwindcss"; */
+
+/* Theme Configuration (often kept here for global scope) */
+/* @theme {
+  --font-display: "Roboto", sans-serif;
+  --color-primary: #3b82f6;
+  --color-secondary: #10b981;
+  --spacing-128: 32rem;
+} */
+
+/* Custom Variants */
+/* @import "./variants/custom-states.css";
+@import "./variants/theming.css"; */
+
+/* Layered CSS Imports */
+/* @layer base {
+  @import "./base/resets.css";
+  @import "./base/typography.css";
+} */
+
+/* @layer components {
+  @import "./components/buttons.css";
+  @import "./components/cards.css";
+  @import "./components/modals.css";
+} */
+
+/* @layer utilities {
+  @import "./utilities/text-helpers.css";
+  @import "./utilities/layout-helpers.css";
+} */
+
+
+/* 2. Custom Theme Definitions (@theme directive)
+   -----------------------------------------------
+   This is where you extend or overwrite Tailwind's default design tokens.
+   Define CSS variables here for colors, spacing, fonts, breakpoints, shadows, etc.
+   These automatically generate corresponding utility classes.
+*/
+@theme {
+  /* --- Colors --- */
+  --color-primary-500: #007bff; /* Example: Bootstrap-like primary blue */
+  --color-primary-600: #0056b3;
+  --color-secondary-500: #6c757d; /* Example: Bootstrap-like secondary gray */
+  --color-accent-500: #28a745;   /* Example: Success green */
+  --color-danger-500: #dc3545;   /* Example: Danger red */
+  --color-info-500: #17a2b8;     /* Example: Info cyan */
+  --color-warning-500: #ffc107;  /* Example: Warning yellow */
+
+  /* Neutral palette - extending or overwriting */
+  --color-gray-900: #212529; /* Darker gray for text */
+  --color-gray-100: #f8f9fa; /* Lighter gray for backgrounds */
+
+  /* Overwriting a default Tailwind color (e.g., blue-500 to match primary) */
+  --color-blue-500: var(--color-primary-500);
+
+  /* --- Spacing Scale --- */
+  /* Extending the default spacing scale */
+  --spacing-18: 4.5rem;  /* 72px */
+  --spacing-22: 5.5rem;  /* 88px */
+  --spacing-section: 6rem; /* A common value for section padding */
+
+  /* Overwriting a default spacing value (e.g., 4) */
+  --spacing-4: 1.125rem; /* 18px instead of 16px (1rem) */
+
+  /* --- Font Families --- */
+  --font-heading: 'Poppins', sans-serif; /* For all headings */
+  --font-body: 'Inter', sans-serif;     /* For general body text */
+  --font-mono: 'Fira Code', monospace;   /* For code snippets */
+
+  /* --- Font Sizes & Line Heights --- */
+  /* You can extend / overwrite font sizes and their line heights directly here */
+  --text-xs--line-height: 1.4; /* Tighter line height for extra small text */
+  --text-base--line-height: 1.6; /* More relaxed line height for body text */
+
+  --text-display-lg: 4.5rem; /* Large display font for hero sections */
+  --text-display-md: 3.5rem; /* Medium display font */
+
+  /* --- Breakpoints --- */
+  /* Extending breakpoints */
+  --breakpoint-xs: 320px; /* Extra small mobile */
+  --breakpoint-2xl: 1440px; /* Larger desktop */
+  --breakpoint-3xl: 1920px; /* Ultra-wide screens */
+
+  /* --- Box Shadows --- */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  /* --- Border Radius --- */
+  --rounded-xl: 1rem;
+  --rounded-2xl: 1.5rem;
+  --rounded-3xl: 2rem;
+
+  /* --- Transitions & Animations --- */
+  --transition-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  --animate-fade-in-up: fade-in-up 0.5s ease-out forwards;
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  --animate-pulse-subtle: pulse-subtle 2s infinite ease-in-out;
+
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+}

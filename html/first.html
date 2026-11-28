@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Use of semantic tags</title>
+  </head>
+  <body>
+    <!-- use of semantic tags -->
+    <!--
+    Let crawlers prioritize important content.
+Improve your chances for rich snippets (like featured articles, event times, etc.).
+Increase page readability and indexing accuracy.
+Help determine what’s content vs. navigation vs. ads.
+     -->
+
+    <!-- main wrapper for the whole page -->
+    <div id="container">
+      <!-- This is where the logo, heading, navbar goes-->
+      <header>
+        <div>Logo</div>
+
+        <!-- this is where the actual nav links goes -->
+        <nav>
+          <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact</li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- this is where you write the main content of the page aside from navbar and footer. Search engines focus on <main> for indexing content.Indexing is the process where search engines analyze, store, and organize your website’s content in their search database so it can appear in search results.
+        Crawling is the librarian finding and reading new books (your website pages).
+        Indexing is the librarian filing those books in the right category for future readers.
+        Ranking is when someone asks a question, and the librarian picks the most relevant book and shows it first.
+        
+        Let’s say you write a blog post titled:
+
+"10 Tips for Better Web Accessibility"
+
+When Google crawls your website:
+
+It finds this page,
+
+Reads the HTML structure,
+
+Understands the content (using headings, tags like <article>, <section>, <h2>, etc.),
+
+And then indexes it under topics like:
+
+"web accessibility"
+
+"HTML tips"
+
+"frontend SEO best practices"
+
+Now when someone searches for "web accessibility tips", your page might show up in the results if it’s indexed and relevant.
+        -->
+      <main>
+        <!-- sections are where the divided contents of the page goes. Like hero section, about us section, our services section, members section, contact us section etc.  -->
+        <!-- the hero section  -->
+        <section id="hero-section">
+          <div>
+
+            <!-- use h1 tags for main heading only, use h2 tags for sub headings and so on -->
+            <h1>Hello world</h1>
+            <p>
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita
+              fugit est dignissimos nobis tempora. Nam illo provident neque,
+              unde fuga dolores mollitia atque laboriosam, quos veniam beatae
+              exercitationem modi animi.
+            </p>
+          </div>
+        </section>
+
+        <section id="about-section">
+          <div>
+            <h1>About us</h1>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione
+              doloribus rem, totam quod laudantium officia mollitia cumque dicta
+              quasi facilis vero neque voluptate quos minus nemo harum quia
+              culpa vel!
+            </p>
+          </div>
+        </section>
+
+        <!-- this is where related but non primary content goes like sidebar or ads or related posts or articles  -->
+        <aside>
+          <h2>related posts</h2>
+        </aside>
+
+        <section id="our achievements">
+          <!-- represents images and its captions  -->
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2h8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60"
+              alt=""
+            />
+            <figcaption>foods and bevarages</figcaption>
+          </figure>
+        </section>
+
+        <section id="blog posts">
+          <div>
+            <ul>
+              <li>
+                <!-- articles are like self contained post that can stand on its own even when put aside from the page like a blog post, a news article, a product card, user comments. Search engines treat each <article> as a discrete, indexable piece of content. so you can use article on a page that provides further ingo on the blog post because it is like stand alone that can provide information on its own.   -->
+                <article>blog post about home decoration</article>
+              </li>
+              <li>
+                <article>blog post about home decoration</article>
+              </li>
+              <li>
+                <article>
+                  <h1>title about something</h1>
+
+                  <!-- Highlights part of text for emphasis or search matches. -->
+                  <p>Tips to improve <mark>Seo</mark></p>
+
+                  <!-- Represents a time/date. Helps with rich snippets (like events). -->
+                  <time datetime="2025-06-01">June 1, 2025</time>
+
+                  <!-- used for contact information  -->
+                  <address>Contact us at: support@example.com</address>
+
+                  <!-- Collapsible content block (interactive). -->
+                  <details>
+                    <summary>Read more</summary>
+                    <p>Extra hidden info about this topic.</p>
+                  </details>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- this is where page is concluded and contains links, legal infos, or contact informations  -->
+      <footer>
+        <ul>
+          <li>Terms and conditions</li>
+          <li>Privacy policy</li>
+          <li>Contact us</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

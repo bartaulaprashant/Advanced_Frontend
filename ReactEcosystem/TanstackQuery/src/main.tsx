@@ -1,0 +1,19 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './App.css'
+import App from './App.tsx'
+
+//simply importing tanstack query instance to our entire project and wrappig our app with QueryClientProvider
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query"
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+
+const queryClient=new QueryClient();
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <QueryClientProvider client= {queryClient}>
+      <App />
+      <ReactQueryDevtools initialIsOpen={false}/>
+    </QueryClientProvider>
+  </StrictMode>,
+)
